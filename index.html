@@ -71,6 +71,11 @@ background:linear-gradient(var(--s) 0 0) 0 0/45% 34px,linear-gradient(var(--s) 0
 .thumb{transition:transform .3s}.project:hover .thumb{transform:scale(1.03)}
 .btn{transition:transform .2s,border-color .2s}.btn:hover{transform:translateY(-2px);background:#bf4616}
 .avatar .face{animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-4px)}}
+.tl-anim .timeline>li:before{transform:scale(0);transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.tl-anim .timeline>li:after{transform:scaleY(0);transform-origin:top;transition:transform .9s ease .35s}
+.tl-anim .timeline>li>h4,.tl-anim .timeline>li>.date,.tl-anim .timeline>li>p,.tl-anim .timeline li li{opacity:0;translate:-18px 0;transition:opacity .5s ease,translate .5s ease;transition-delay:calc(var(--i,0)*130ms + 200ms)}
+.tl-anim .timeline>li.in:before{transform:scale(1)}.tl-anim .timeline>li.in:after{transform:scaleY(1)}
+.tl-anim .timeline>li.in>h4,.tl-anim .timeline>li.in>.date,.tl-anim .timeline>li.in>p,.tl-anim .timeline li.in li{opacity:1;translate:none}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;translate:none}}
 </style>
 </head>
@@ -154,8 +159,13 @@ requestAnimationFrame(function step(t){t0=t0||t;const k=Math.min((t-t0)/1000,1);
 function reveal(){if(still||!('IntersectionObserver' in window))return;
 const io=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{io.unobserve(e.target);
 setTimeout(()=>{e.target.classList.add('seen');const b=e.target.querySelector('b');if(b)count(b)},i*100)}),{threshold:.1});
-$('section h2,section h3,section>p,.card,.timeline>li,.project,form').forEach(el=>{el.classList.add('reveal');io.observe(el)})}
-setTimeout(()=>{document.body.classList.remove('loading');reveal();prog()},still?0:900);
+$('section h2,section h3,section>p,.card,.project,form').forEach(el=>{el.classList.add('reveal');io.observe(el)})}
+function timeline(){if(still||!('IntersectionObserver' in window))return;
+document.body.classList.add('tl-anim');
+$('.timeline>li').forEach(li=>{let i=0;li.querySelectorAll(':scope>h4,:scope>.date,:scope>p,li').forEach(el=>el.style.setProperty('--i',i++))});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2,rootMargin:'0px 0px -12% 0px'});
+$('.timeline>li').forEach(li=>io.observe(li))}
+setTimeout(()=>{document.body.classList.remove('loading');reveal();timeline();prog()},still?0:900);
 </script>
 </body>
 </html>
