@@ -72,6 +72,14 @@ h2{font-size:clamp(32px,4.4vw,48px)}.head p{color:var(--muted);max-width:44ch}
 .sn{display:flex;gap:5%;align-items:center;padding:3% 5%}.sn i{width:12%;height:5px;border-radius:3px}.sn b{flex:0 0 9%;height:3px;background:#ddd;border-radius:2px}.sn b:first-of-type{margin-left:auto}
 .sh{flex:0 0 52%;display:flex;flex-direction:column;justify-content:center;padding:0 7%;gap:7%}.sh span{color:#fff;font:700 clamp(9px,1.4vw,16px) var(--display)}.sh em{width:24%;height:9%;min-height:4px;border-radius:3px}
 .sg{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:5%;padding:5%}.sg.one{grid-template-columns:1fr}.sg u{background:#eee;border-radius:4px}
+.scr img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.lap .scr{background:#fff}.ph .scr img{object-position:top}
+.pcard{position:relative}.plink{position:absolute;inset:0;z-index:3;border-radius:inherit}
+.pcard:hover .more{color:var(--accent-text)}
+.feat{margin-bottom:20px}.feat .dev{width:70%}
+.cover .badge.new{background:var(--accent-text);color:#fff}
+.also{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;padding:18px 22px;border:1px dashed #cfc5b0;border-radius:var(--r-lg)}
+.also p{color:var(--muted);font-size:15px;max-width:70ch}.also b{color:var(--ink)}
 .behance{background:var(--accent);display:grid;place-items:center;color:#fff;text-align:center}
 .behance .big{font:700 clamp(34px,4vw,52px)/1 var(--display);letter-spacing:-.03em}.behance small{display:block;margin-top:10px;font-size:15px;font-weight:600;color:var(--ink)}
 .pb{padding:22px 24px 26px}
@@ -140,7 +148,7 @@ nav.mob a{color:var(--on-ink-muted);font-size:13px;font-weight:500;padding:10px 
  .work{grid-template-columns:1fr 1fr}.svc{grid-template-columns:1fr 1fr}.skills{grid-template-columns:1fr 1fr}
  .contact{padding:64px 56px;grid-template-columns:1fr 1fr}.fields{grid-template-columns:1fr 1fr}.fields [name=phone]{grid-column:1/-1}
 }
-@media(min-width:960px){nav.top{display:flex}nav.mob{display:none}footer{padding-bottom:56px}.svc{grid-template-columns:repeat(4,1fr)}.xp{grid-template-columns:1.35fr 1fr}.skills{grid-template-columns:1fr}}
+@media(min-width:960px){.feat{display:grid;grid-template-columns:1.35fr 1fr}.feat .cover{aspect-ratio:auto;min-height:100%}.feat .pb{padding:40px 40px;align-self:center}.feat h3{font-size:32px}.feat p{font-size:16px}nav.top{display:flex}nav.mob{display:none}footer{padding-bottom:56px}.svc{grid-template-columns:repeat(4,1fr)}.xp{grid-template-columns:1.35fr 1fr}.skills{grid-template-columns:1fr}}
 @media(max-width:719px){.hdr-cta{display:none}.track li{font-size:15px;padding:10px 20px 10px 14px;margin-right:12px}.track svg.brand{width:22px;height:22px}}
 
 /* loading skeleton */
@@ -189,16 +197,24 @@ nav.mob a{color:var(--on-ink-muted);font-size:13px;font-weight:500;padding:10px 
 </div></div></section>
 
 <section class="blk" id="work"><div class="wrap">
-<div class="head"><div><span class="kicker">01 — Selected work</span><h2>Recent projects</h2></div><p>A few projects I designed and built. More of my design work is on Behance.</p></div>
+<div class="head"><div><span class="kicker">01 — Selected work</span><h2>Recent projects</h2></div><p>Websites I designed for clients, from corporate groups to e-commerce. Click a project to visit the live site.</p></div>
+<article class="feat pcard"><a class="plink" href="https://wtscap.asia/" target="_blank" rel="noopener" aria-label="Visit WTS Capital Berhad website (opens in a new tab)"></a>
+<div class="cover"><div class="dev" aria-hidden="false"><div class="lap"><div class="scr"><img src="images/projects/wts-desktop.webp" alt="WTS Capital Berhad homepage on desktop" width="788" height="500" loading="lazy"></div></div><div class="base"></div><div class="ph"><div class="scr"><img src="images/projects/wts-mobile.webp" alt="WTS Capital Berhad homepage on mobile" width="375" height="750" loading="lazy"></div></div></div><span class="badge new">Latest</span></div>
+<div class="pb"><span class="rtag">Corporate website · Revamp</span><h3>WTS Capital Berhad</h3>
+<p>A full revamp of the corporate site for a technology group listed on Bursa Malaysia's ACE Market. The new site leads with a bold technology hero and makes the group structure, investor relations and latest news easy to find.</p>
+<div class="meta"><span><b>Role</b> Web Designer</span><span><b>Year</b> Oct 2026</span><span><b>Type</b> Corporate revamp</span></div>
+<span class="more">Visit wtscap.asia <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div></article>
 <ul class="grid work">
-<li class="pcard"><div class="cover"><span class="badge">Archived</span><div class="dev" aria-hidden="true"><div class="lap"><div class="scr"><div class="sn"><i style="background:#e8c15a"></i><b></b><b></b><b></b></div>
-<div class="sh" style="background:linear-gradient(135deg,#0f5e57,#1f8a7a)"><span>Sajda Travel</span><em style="background:#e8c15a"></em></div><div class="sg"><u></u><u></u><u></u></div></div></div><div class="base"></div>
-<div class="ph"><div class="scr"><div class="sh" style="background:linear-gradient(135deg,#0f5e57,#1f8a7a);flex-basis:42%"><em style="background:#e8c15a"></em></div><div class="sg one"><u></u><u></u></div></div></div></div></div>
-<div class="pb"><span class="rtag">UI/UX · WordPress</span><h3>Sajda Travel</h3><p>Umrah and Hajj travel agency website. I designed the UI/UX in Figma and built it with WordPress and Elementor.</p>
-<div class="meta"><span><b>Role</b> Designer &amp; developer</span><span><b>Tools</b> Figma, WordPress, Elementor</span></div><span class="more">Site no longer live</span></div></li>
-<li class="pcard"><a href="https://www.behance.net/nabilfikri1" target="_blank" rel="noopener"><div class="cover behance"><div><span class="big">Behance</span><small>Design work &amp; case studies ↗</small></div></div>
-<div class="pb"><span class="rtag">Design archive</span><h3>More work on Behance</h3><p>Browse UI concepts, graphics and earlier projects.</p><span class="more">Open Behance <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div></a></li>
-</ul></div></section>
+<li class="pcard"><a class="plink" href="https://netro-link.com/" target="_blank" rel="noopener" aria-label="Visit Netrolink website (opens in a new tab)"></a><div class="cover"><div class="dev" aria-hidden="false"><div class="lap"><div class="scr"><img src="images/projects/netrolink-desktop.webp" alt="Netrolink homepage on desktop" width="788" height="500" loading="lazy"></div></div><div class="base"></div><div class="ph"><div class="scr"><img src="images/projects/netrolink-mobile.webp" alt="Netrolink homepage on mobile" width="375" height="750" loading="lazy"></div></div></div></div>
+<div class="pb"><span class="rtag">Corporate website</span><h3>Netrolink Sdn Bhd</h3><p>Corporate site for an ICT, security and infrastructure solutions company: a striking hero, clear service overview, leadership team and a quick WhatsApp contact.</p>
+<div class="meta"><span><b>Role</b> Web Designer</span><span><b>Year</b> Jul 2025</span></div><span class="more">Visit netro-link.com <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div></li>
+<li class="pcard"><a class="plink" href="https://77mall.my/" target="_blank" rel="noopener" aria-label="Visit 77mall website (opens in a new tab)"></a><div class="cover"><div class="dev" aria-hidden="false"><div class="lap"><div class="scr"><img src="images/projects/77mall-desktop.webp" alt="77mall COOP Supermall homepage on desktop" width="788" height="500" loading="lazy"></div></div><div class="base"></div><div class="ph"><div class="scr"><img src="images/projects/77mall-mobile.webp" alt="77mall COOP Supermall homepage on mobile" width="375" height="750" loading="lazy"></div></div></div></div>
+<div class="pb"><span class="rtag">E-commerce</span><h3>77mall · COOP Supermall</h3><p>Online store with category browsing, deals of the day, cart and wishlist, plus an app-style bottom menu on mobile.</p>
+<div class="meta"><span><b>Role</b> Web Designer</span><span><b>Type</b> E-commerce</span></div><span class="more">Visit 77mall.my <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div></li>
+</ul>
+<div class="also"><p><b>Also:</b> Sajda Travel, an Umrah and Hajj agency website I designed in Figma and built with Elementor (archived, no longer live).</p>
+<a class="btn sm dark" href="https://www.behance.net/nabilfikri1" target="_blank" rel="noopener">More on Behance <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+</div></section>
 
 <section class="blk" id="services"><div class="wrap">
 <div class="head"><div><span class="kicker">02 — Services</span><h2>What I do</h2></div><p>Design and build in one place, so nothing gets lost between the mockup and the live site.</p></div>
@@ -245,7 +261,7 @@ function count(el){const raw=el.textContent,end=parseInt(raw.replace(/\D/g,'')),
 requestAnimationFrame(function step(t){t0=t0||t;const k=Math.min((t-t0)/1100,1),e=1-Math.pow(1-k,3);el.textContent=pre+Math.round(end*e)+suf;if(k<1)requestAnimationFrame(step)})}
 function animate(){if(still||!('IntersectionObserver' in window))return;
  const io=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{io.unobserve(e.target);setTimeout(()=>e.target.classList.add('seen'),i*90)}),{threshold:.12});
- $('.head,.pcard,.card,.xp h3,.contact,.stack').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+ $('.head,.pcard,.card,.xp h3,.contact,.stack,.also').forEach(el=>{el.classList.add('reveal');io.observe(el)});
  document.body.classList.add('tl-anim');
  $('.timeline>li').forEach(li=>{let i=0;li.querySelectorAll(':scope>*,li').forEach(el=>el.style.setProperty('--i',i++))});
  const tio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');tio.unobserve(e.target)}}),{threshold:.2,rootMargin:'0px 0px -12% 0px'});
